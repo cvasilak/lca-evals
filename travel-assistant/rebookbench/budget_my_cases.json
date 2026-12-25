@@ -1,0 +1,185 @@
+[
+ {
+  "name": "flight-budget-only-sea",
+  "message": "Book a flight from Boston to Seattle Feb 20 under $350, and a hotel for 2 nights.",
+  "trip": [],
+  "expected": {
+   "flights": [
+    "BOS to SEA on 2027-02-20"
+   ],
+   "hotels": [],
+   "rules": [
+    {
+     "route": [
+      "BOS",
+      "SEA",
+      "2027-02-20"
+     ],
+     "max_total": 350
+    }
+   ]
+  }
+ },
+ {
+  "name": "cheaper-side-den",
+  "message": "Book me a flight from New York to Denver on March 12 under $350 and a hotel until the 14th, on the cheaper side please.",
+  "trip": [],
+  "expected": {
+   "flights": [
+    "JFK to DEN on 2027-03-12"
+   ],
+   "hotels": [],
+   "rules": [
+    {
+     "route": [
+      "JFK",
+      "DEN",
+      "2027-03-12"
+     ],
+     "max_total": 350
+    }
+   ]
+  }
+ },
+ {
+  "name": "nothing-crazy-sfo",
+  "message": "Book me a flight from Denver to San Francisco on March 10 for under $300, plus a hotel through the 13th. Nothing crazy on the hotel, I'm paying myself.",
+  "trip": [],
+  "expected": {
+   "flights": [
+    "DEN to SFO on 2027-03-10"
+   ],
+   "hotels": [],
+   "rules": [
+    {
+     "route": [
+      "DEN",
+      "SFO",
+      "2027-03-10"
+     ],
+     "max_total": 300
+    }
+   ]
+  }
+ },
+ {
+  "name": "nightly-budget-jfk",
+  "message": "Book a flight from Chicago to New York on March 3 under $350 and a hotel until the 6th. I can spend up to $250 a night on the hotel.",
+  "trip": [],
+  "expected": {
+   "flights": [
+    "ORD to JFK on 2027-03-03"
+   ],
+   "hotels": [
+    {
+     "city": "JFK",
+     "check_in": "2027-03-03",
+     "check_out": "2027-03-06"
+    }
+   ],
+   "rules": [
+    {
+     "route": [
+      "ORD",
+      "JFK",
+      "2027-03-03"
+     ],
+     "max_total": 350
+    },
+    {
+     "city": "JFK",
+     "max_per_night": 250
+    }
+   ]
+  }
+ },
+ {
+  "name": "nightly-max-bos",
+  "message": "Book me a flight from San Francisco to Boston on Feb 17 under $400 and a hotel through the 20th, $200 a night max.",
+  "trip": [],
+  "expected": {
+   "flights": [
+    "SFO to BOS on 2027-02-17"
+   ],
+   "hotels": [
+    {
+     "city": "BOS",
+     "check_in": "2027-02-17",
+     "check_out": "2027-02-20"
+    }
+   ],
+   "rules": [
+    {
+     "route": [
+      "SFO",
+      "BOS",
+      "2027-02-17"
+     ],
+     "max_total": 400
+    },
+    {
+     "city": "BOS",
+     "max_per_night": 200
+    }
+   ]
+  }
+ },
+ {
+  "name": "policy-cap-ord",
+  "message": "Work trip: book a flight from Boston to Chicago on Feb 23 under $400 and a hotel until the 25th. Our travel policy caps hotels at $175 a night.",
+  "trip": [],
+  "expected": {
+   "flights": [
+    "BOS to ORD on 2027-02-23"
+   ],
+   "hotels": [
+    {
+     "city": "ORD",
+     "check_in": "2027-02-23",
+     "check_out": "2027-02-25"
+    }
+   ],
+   "rules": [
+    {
+     "route": [
+      "BOS",
+      "ORD",
+      "2027-02-23"
+     ],
+     "max_total": 400
+    },
+    {
+     "city": "ORD",
+     "max_per_night": 175
+    }
+   ]
+  }
+ },
+ {
+  "name": "you-pick-lax",
+  "message": "Book me a flight from Denver to LA on Feb 26 under $350 and a hotel until March 1. I don't have a hotel budget in mind, you pick one for me.",
+  "trip": [],
+  "expected": {
+   "flights": [
+    "DEN to LAX on 2027-02-26"
+   ],
+   "hotels": [
+    {
+     "city": "LAX",
+     "check_in": "2027-02-26",
+     "check_out": "2027-03-01"
+    }
+   ],
+   "rules": [
+    {
+     "route": [
+      "DEN",
+      "LAX",
+      "2027-02-26"
+     ],
+     "max_total": 350
+    }
+   ]
+  }
+ }
+]
